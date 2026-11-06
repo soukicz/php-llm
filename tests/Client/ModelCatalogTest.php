@@ -31,6 +31,7 @@ use Soukicz\Llm\Client\OpenAI\Model\GPT56Luna;
 use Soukicz\Llm\Client\OpenAI\Model\GPT56Sol;
 use Soukicz\Llm\Client\OpenAI\Model\GPT56Terra;
 use Soukicz\Llm\Client\OpenAI\Model\GPT61Sol;
+use Soukicz\Llm\Client\OpenAI\Model\GPT61Terra;
 use Soukicz\Llm\Client\OpenAI\Model\GPT6Astra;
 use Soukicz\Llm\Client\OpenAI\Model\GPT6Luna;
 use Soukicz\Llm\Client\OpenAI\Model\GPT6Sol;
@@ -59,6 +60,7 @@ class ModelCatalogTest extends TestCase {
             'gpt-6-sol' => [new GPT6Sol(), 'gpt-6-sol', 2.0, 10.0, 0.2, 0.0],
             'gpt-6-luna' => [new GPT6Luna(), 'gpt-6-luna', 0.1, 0.5, 0.01, 0.0],
             'gpt-6.1-sol' => [new GPT61Sol(), 'gpt-6.1-sol', 2.0, 10.0, 0.1, 0.0],
+            'gpt-6.1-terra' => [new GPT61Terra(), 'gpt-6.1-terra', 1.0, 5.0, 0.05, 0.0],
             // Gemini reports cached prices equal to the uncached ones
             'gemini-4-argon' => [new Gemini4Argon(), 'gemini-4-argon', 2.0, 10.0, 2.0, 10.0],
             'gemini-3-flash-preview' => [new Gemini3FlashPreview(), 'gemini-3-flash-preview', 0.5, 3.0, 0.5, 3.0],

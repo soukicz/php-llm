@@ -115,7 +115,7 @@ $client = new OpenAIClient('sk-xxxxx', null, $cache);
 
 ### Model Classes
 
-Most OpenAI models require a version constant; the GPT-5.6 and GPT-6 families have no dated snapshots and take no arguments:
+Most OpenAI models require a version constant; the GPT-5.6, GPT-6 and GPT-6.1 families have no dated snapshots and take no arguments:
 
 ```php
 <?php
@@ -127,7 +127,7 @@ use Soukicz\Llm\Client\OpenAI\Model\GPT55;
 use Soukicz\Llm\Client\OpenAI\Model\GPT54;
 use Soukicz\Llm\Client\OpenAI\Model\GPTo3;
 
-// GPT-6 and GPT-5.6 models take no arguments
+// GPT-6.1, GPT-6 and GPT-5.6 models take no arguments
 $model = new GPT6Astra();
 $model = new GPT6Sol();
 $model = new GPT6Luna();
@@ -164,6 +164,8 @@ $model = new GPTo3(GPTo3::VERSION_2025_04_16);
 | `GPT6Astra` | `new GPT6Astra()` |
 | `GPT6Sol` | `new GPT6Sol()` |
 | `GPT6Luna` | `new GPT6Luna()` |
+| `GPT61Sol` | `new GPT61Sol()` |
+| `GPT61Terra` | `new GPT61Terra()` |
 
 **Note:** Versioned model classes have version constants defined (e.g., `GPT5::VERSION_2025_08_07`). Check the class for available versions.
 
