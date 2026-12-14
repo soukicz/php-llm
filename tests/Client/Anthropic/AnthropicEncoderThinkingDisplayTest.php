@@ -9,6 +9,7 @@ use Soukicz\Llm\Client\Anthropic\AnthropicEncoder;
 use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude45Sonnet;
 use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude48Opus;
 use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude51Fable;
+use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude52Fable;
 use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude55Haiku;
 use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude55Opus;
 use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude55Sonnet;
@@ -61,7 +62,7 @@ class AnthropicEncoderThinkingDisplayTest extends TestCase {
 
     public function testUpdatesAreOnlySentToModelsThatSupportThem(): void {
         $encoder = new AnthropicEncoder();
-        foreach ([new AnthropicClaude5Fable(), new AnthropicClaude51Fable(), new AnthropicClaude55Opus(), new AnthropicClaude55Sonnet()] as $model) {
+        foreach ([new AnthropicClaude5Fable(), new AnthropicClaude51Fable(), new AnthropicClaude52Fable(), new AnthropicClaude55Opus(), new AnthropicClaude55Sonnet()] as $model) {
             $request = $this->request($model, ThinkingDisplay::UPDATES);
             $this->assertSame('updates', $encoder->encodeRequest($request)['thinking']['display'], $model::class);
             $this->assertSame(['thinking-display-updates-2026-08-18'], $encoder->getRequestBetas($request), $model::class);

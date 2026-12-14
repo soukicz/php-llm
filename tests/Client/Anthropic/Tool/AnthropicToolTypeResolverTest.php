@@ -16,6 +16,7 @@ use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude46Sonnet;
 use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude47Opus;
 use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude48Opus;
 use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude51Fable;
+use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude52Fable;
 use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude55Haiku;
 use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude55Opus;
 use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude55Sonnet;
@@ -43,6 +44,7 @@ class AnthropicToolTypeResolverTest extends TestCase {
             new AnthropicClaude55Sonnet(),
             new AnthropicClaude55Haiku(),
             new AnthropicClaude51Fable(),
+            new AnthropicClaude52Fable(),
         ];
 
         foreach ($models as $model) {

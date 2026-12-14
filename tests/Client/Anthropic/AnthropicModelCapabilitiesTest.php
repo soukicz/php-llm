@@ -10,6 +10,7 @@ use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude46Sonnet;
 use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude47Opus;
 use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude48Opus;
 use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude51Fable;
+use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude52Fable;
 use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude55Haiku;
 use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude55Opus;
 use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude55Sonnet;
@@ -39,6 +40,7 @@ class AnthropicModelCapabilitiesTest extends TestCase {
             'claude-haiku-5-5' => [new AnthropicClaude55Haiku(), false, true, true, 0.2],
             'claude-fable-5' => [new AnthropicClaude5Fable(), false, true, true, 20.0],
             'claude-fable-5-1' => [new AnthropicClaude51Fable(), false, true, true, 20.0],
+            'claude-fable-5-2' => [new AnthropicClaude52Fable(), false, true, true, 16.0],
         ];
     }
 

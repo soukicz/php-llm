@@ -3,9 +3,9 @@
 namespace Soukicz\Llm\Client\OpenAI\Model;
 
 /**
- * Promotional pricing, available at least through November 21, 2026.
+ * The promotional pricing ended after November 21, 2026.
  *
- * @see https://developers.openai.com/api/docs/pricing
+ * @see https://developers.openai.com/api/docs/pricing (read 2026-12-14)
  */
 class GPT56Sol extends OpenAIModel {
     public function getCode(): string {
@@ -13,15 +13,15 @@ class GPT56Sol extends OpenAIModel {
     }
 
     public function getInputPricePerMillionTokens(): float {
-        return 4.0;
+        return 5.0;
     }
 
     public function getOutputPricePerMillionTokens(): float {
-        return 20.0;
+        return 30.0;
     }
 
     public function getCachedInputPricePerMillionTokens(): float {
-        return 0.4;
+        return 0.5;
     }
 
     public function getCachedOutputPricePerMillionTokens(): float {

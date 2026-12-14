@@ -42,7 +42,7 @@ use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude35Haiku;
 use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude55Sonnet;
 use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude55Haiku;
 use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude55Opus;
-use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude51Fable;
+use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude52Fable;
 
 // Versioned models require a version constant
 $model = new AnthropicClaude45Sonnet(AnthropicClaude45Sonnet::VERSION_20250929);
@@ -52,7 +52,7 @@ $model = new AnthropicClaude35Haiku(AnthropicClaude35Haiku::VERSION_20241022);
 $model = new AnthropicClaude55Sonnet();
 $model = new AnthropicClaude55Haiku();
 $model = new AnthropicClaude55Opus();
-$model = new AnthropicClaude51Fable();
+$model = new AnthropicClaude52Fable();
 ```
 
 **Available model classes:**
@@ -79,6 +79,7 @@ $model = new AnthropicClaude51Fable();
 | `AnthropicClaude55Sonnet` | `new AnthropicClaude55Sonnet()` |
 | `AnthropicClaude55Haiku` | `new AnthropicClaude55Haiku()` |
 | `AnthropicClaude51Fable` | `new AnthropicClaude51Fable()` |
+| `AnthropicClaude52Fable` | `new AnthropicClaude52Fable()` |
 
 ### Batch Processing Support
 
@@ -115,21 +116,21 @@ $client = new OpenAIClient('sk-xxxxx', null, $cache);
 
 ### Model Classes
 
-Most OpenAI models require a version constant; the GPT-5.6, GPT-6 and GPT-6.1 families have no dated snapshots and take no arguments:
+Most OpenAI models require a version constant; the GPT-5.6 and GPT-6.x families have no dated snapshots and take no arguments:
 
 ```php
 <?php
-use Soukicz\Llm\Client\OpenAI\Model\GPT6Astra;
-use Soukicz\Llm\Client\OpenAI\Model\GPT6Sol;
+use Soukicz\Llm\Client\OpenAI\Model\GPT63Astra;
+use Soukicz\Llm\Client\OpenAI\Model\GPT62Sol;
 use Soukicz\Llm\Client\OpenAI\Model\GPT6Luna;
 use Soukicz\Llm\Client\OpenAI\Model\GPT56Sol;
 use Soukicz\Llm\Client\OpenAI\Model\GPT55;
 use Soukicz\Llm\Client\OpenAI\Model\GPT54;
 use Soukicz\Llm\Client\OpenAI\Model\GPTo3;
 
-// GPT-6.1, GPT-6 and GPT-5.6 models take no arguments
-$model = new GPT6Astra();
-$model = new GPT6Sol();
+// GPT-6.x and GPT-5.6 models take no arguments
+$model = new GPT63Astra();
+$model = new GPT62Sol();
 $model = new GPT6Luna();
 $model = new GPT56Sol();
 
@@ -166,6 +167,11 @@ $model = new GPTo3(GPTo3::VERSION_2025_04_16);
 | `GPT6Luna` | `new GPT6Luna()` |
 | `GPT61Sol` | `new GPT61Sol()` |
 | `GPT61Terra` | `new GPT61Terra()` |
+| `GPT62Astra` | `new GPT62Astra()` |
+| `GPT62Sol` | `new GPT62Sol()` |
+| `GPT63Astra` | `new GPT63Astra()` |
+
+OpenAI bills prompts over 272K input tokens at a higher long-context rate; the model classes report the standard (short-context) prices.
 
 **Note:** Versioned model classes have version constants defined (e.g., `GPT5::VERSION_2025_08_07`). Check the class for available versions.
 
@@ -229,11 +235,13 @@ $client = new GeminiClient(
 
 ```php
 <?php
+use Soukicz\Llm\Client\Gemini\Model\Gemini4Carbon;
 use Soukicz\Llm\Client\Gemini\Model\Gemini38Flash;
 use Soukicz\Llm\Client\Gemini\Model\Gemini35FlashLite;
 use Soukicz\Llm\Client\Gemini\Model\Gemini31ProPreview;
 
 // Most models don't require constructor arguments
+$model = new Gemini4Carbon();
 $model = new Gemini38Flash();
 $model = new Gemini35FlashLite();
 $model = new Gemini31ProPreview();
@@ -254,13 +262,17 @@ $model = new Gemini31ProPreview();
 | `Gemini36Flash` | `new Gemini36Flash()` |
 | `Gemini37Flash` | `new Gemini37Flash()` |
 | `Gemini38Flash` | `new Gemini38Flash()` |
+| `Gemini4Carbon` | `new Gemini4Carbon()` |
+| `Gemini4Neon` | `new Gemini4Neon()` |
+| `Gemini4Hydrogen` | `new Gemini4Hydrogen()` |
 | `Gemini25FlashImage` | `new Gemini25FlashImage()` — [image generation](https://ai.google.dev/gemini-api/docs/image-generation) (shuts down October 2, 2026) |
 | `Gemini3ProImage` | `new Gemini3ProImage()` — [image generation](https://ai.google.dev/gemini-api/docs/image-generation) |
 | `Gemini31FlashImage` | `new Gemini31FlashImage()` — [image generation](https://ai.google.dev/gemini-api/docs/image-generation) |
 | `Gemini31FlashLiteImage` | `new Gemini31FlashLiteImage()` — [image generation](https://ai.google.dev/gemini-api/docs/image-generation) |
 | `GeminiNanoBanana21` | `new GeminiNanoBanana21()` — [image generation](https://ai.google.dev/gemini-api/docs/image-generation) (Nano Banana 2.1) |
+| `GeminiNanoBanana3` | `new GeminiNanoBanana3()` — [image generation](https://ai.google.dev/gemini-api/docs/image-generation) (Nano Banana 3) |
 
-Deprecated classes for models Google has already shut down (kept for backward compatibility): `Gemini20Flash`, `Gemini20FlashLite`, `Gemini25ProPreview`, `Gemini3ProPreview`, `Gemini25FlashImagePreview`, `Gemini3ProImagePreview`, `Gemini31FlashImagePreview`.
+Deprecated classes for models Google has already shut down (kept for backward compatibility): `Gemini20Flash`, `Gemini20FlashLite`, `Gemini25ProPreview`, `Gemini3ProPreview`, `Gemini25FlashImagePreview`, `Gemini3ProImagePreview`, `Gemini31FlashImagePreview`. `Gemini4Argon` is deprecated too: Google routes it to `gemini-4-carbon` from December 15, 2026, so use `Gemini4Carbon`.
 
 Image generation models accept optional constructor arguments for output control, e.g. `new Gemini31FlashImage(imageAspectRatio: '16:9', imageSize: '2K')`.
 

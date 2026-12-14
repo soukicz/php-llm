@@ -11,6 +11,7 @@ use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude45Sonnet;
 use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude47Opus;
 use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude48Opus;
 use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude51Fable;
+use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude52Fable;
 use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude55Opus;
 use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude5Fable;
 use Soukicz\Llm\Client\Anthropic\Model\AnthropicClaude5Opus;
@@ -41,6 +42,7 @@ class AnthropicEncoderSamplingTest extends TestCase {
             'claude-sonnet-5' => [new AnthropicClaude5Sonnet()],
             'claude-fable-5' => [new AnthropicClaude5Fable()],
             'claude-fable-5-1' => [new AnthropicClaude51Fable()],
+            'claude-fable-5-2' => [new AnthropicClaude52Fable()],
         ];
     }
 
